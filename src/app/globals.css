@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) and (min-width: 769px) {
+    & {
+      @slot;
+    }
+  }
+}
+
+:root {
+  --background: #f8f7f6;
+  --foreground: #181511;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: #FF6B00;
+  --color-primary-light: #FF8533;
+  --color-primary-dark: #E65100;
+  --color-background-light: #f8f7f6;
+  --color-background-dark: #221c10;
+  --color-surface-light: #ffffff;
+  --color-surface-dark: #2d261a;
+  --color-text-main: #181511;
+  --color-text-muted: #897b61;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #221c10;
+    --foreground: #ededed;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --background: #f4f3f0;
+    --color-background-light: #f4f3f0;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(100%);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 18s linear infinite;
+  will-change: transform;
+}
